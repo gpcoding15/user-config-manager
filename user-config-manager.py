@@ -16,3 +16,16 @@ def add_setting(settings, setting):
     settings[key] = value
 
     return f"Setting '{key}' added with value '{value}' successfully!"
+
+def update_setting(settings, setting):
+    key, value = setting
+
+    key = key.lower()
+    value = value.lower()
+
+    if key in settings:
+        settings[key] = value
+        return f"Setting '{key}' updated to '{value}' successfully!"
+    
+    if key not in settings:
+        return f"Setting '{key}' does not exist! Cannot update a non-existing setting."
