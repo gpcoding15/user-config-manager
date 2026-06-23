@@ -26,6 +26,15 @@ def update_setting(settings, setting):
     if key in settings:
         settings[key] = value
         return f"Setting '{key}' updated to '{value}' successfully!"
-    
-    if key not in settings:
-        return f"Setting '{key}' does not exist! Cannot update a non-existing setting."
+
+    return f"Setting '{key}' does not exist! Cannot update a non-existing setting."
+
+
+def delete_setting(settings, setting):
+    setting = setting.lower()
+
+    if setting in settings:
+        del settings[setting]
+        return f"Setting '{setting}' deleted successfully!"
+
+    return f"Setting not found!"
